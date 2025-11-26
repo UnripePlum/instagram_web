@@ -1,0 +1,145 @@
+.container {
+    max-width: 935px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+.header {
+    display: flex;
+    margin-bottom: 44px;
+}
+
+.profileImageContainer {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    margin-right: 30px;
+}
+
+.profileImage {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.profileInfo {
+    flex: 2;
+}
+
+.usernameRow {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.username {
+    font-size: 28px;
+    font-weight: 300;
+    margin-right: 20px;
+}
+
+.editButton {
+    background-color: transparent;
+    border: 1px solid #dbdbdb;
+    border-radius: 4px;
+    color: #262626;
+    font-weight: 600;
+    padding: 5px 9px;
+    cursor: pointer;
+}
+
+.statsRow {
+    display: flex;
+    margin-bottom: 20px;
+}
+
+.stat {
+    margin-right: 40px;
+    font-size: 16px;
+}
+
+.statNumber {
+    font-weight: 600;
+}
+
+.nameRow {
+    font-size: 16px;
+}
+
+.name {
+    font-weight: 600;
+}
+
+.postsGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.postItem {
+    position: relative;
+    padding-bottom: 100%;
+    /* Square aspect ratio */
+    cursor: pointer;
+}
+
+.postImage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.postOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.2s;
+    color: white;
+    font-weight: 600;
+}
+
+.postItem:hover .postOverlay {
+    opacity: 1;
+}
+
+.overlayStat {
+    margin: 0 15px;
+    display: flex;
+    align-items: center;
+}
+
+.postImageShimmer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            #efefef 0%,
+            #f5f5f5 20%,
+            #efefef 40%,
+            #efefef 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+
+    100% {
+        background-position: 200% 0;
+    }
+}

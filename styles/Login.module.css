@@ -1,0 +1,144 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background-color: #fafafa;
+}
+
+.loginBox,
+.signupBox {
+    background-color: white;
+    border: 1px solid #dbdbdb;
+    width: 350px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 40px;
+    margin-bottom: 10px;
+}
+
+.logo {
+    font-family: 'Lobster Two', 'Pacifico', cursive;
+    font-size: 3rem;
+    margin: 20px 0 30px;
+    font-weight: 400;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.input {
+    background-color: #fafafa;
+    border: 1px solid #dbdbdb;
+    border-radius: 3px;
+    padding: 9px 8px 7px;
+    margin-bottom: 6px;
+    font-size: 12px;
+    outline: none;
+}
+
+.input:focus {
+    border: 1px solid #a8a8a8;
+}
+
+.button {
+    background-color: #0095f6;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    color: white;
+    font-weight: 600;
+    padding: 5px 9px;
+    margin-top: 8px;
+    cursor: pointer;
+}
+
+.button:disabled {
+    background-color: #b2dffc;
+    cursor: default;
+}
+
+.divider {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    margin: 20px 0;
+    align-items: center;
+}
+
+.line {
+    flex-grow: 1;
+    height: 1px;
+    background-color: #dbdbdb;
+}
+
+.or {
+    margin: 0 18px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #8e8e8e;
+}
+
+.facebookLogin {
+    color: #385185;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.facebookIcon {
+    margin-right: 8px;
+    font-weight: bold;
+}
+
+.forgotPassword {
+    font-size: 12px;
+    color: #00376b;
+    text-decoration: none;
+    margin-top: 10px;
+}
+
+.signupBox {
+    padding: 20px;
+}
+
+.signupBox p {
+    font-size: 14px;
+    margin: 0;
+}
+
+.signupLink {
+    color: #0095f6;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.error {
+    color: #ed4956;
+    font-size: 14px;
+    margin: 10px 0;
+}
+
+.signupText {
+    color: #8e8e8e;
+    font-size: 17px;
+    font-weight: 600;
+    text-align: center;
+    margin: 0 40px 20px;
+    line-height: 20px;
+}
+
+.terms {
+    color: #8e8e8e;
+    font-size: 12px;
+    text-align: center;
+    margin: 20px 40px 0;
+    line-height: 16px;
+}

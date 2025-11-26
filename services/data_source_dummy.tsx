@@ -1,42 +1,43 @@
 import { DataSource } from './data_source';
 import { User } from '@/models/User';
+
 export class DataSourceDummy extends DataSource {
     private stories = [
-        {name: "aurelio", img: "/story_dummy.jpg"},
-        {name: "sarah", img: "/story_dummy.jpg"},
-        {name: "vella", img: "/story_dummy.jpg"},
-        {name: "peter", img: "/story_dummy.jpg"},
-        {name: "lowell", img: "/story_dummy.jpg"},
-        {name: "roy", img: "/story_dummy.jpg"},
+        { name: "aurelio", img: "/story_example_1.png" },
+        { name: "sarah", img: "/story_example_2.png" },
+        { name: "vella", img: "/story_dummy.jpg" },
+        { name: "peter", img: "/story_dummy.jpg" },
+        { name: "lowell", img: "/story_dummy.jpg" },
+        { name: "roy", img: "/story_dummy.jpg" },
     ];
 
     private suggestions = [
-        {name: "jane_jacobs96"},
-        {name: "aimee84"},
-        {name: "jayda.adams72"},
-        {name: "sterlingi97"},
-        {name: "andreanem84"},
+        { name: "jane_jacobs96" },
+        { name: "aimee84" },
+        { name: "jayda.adams72" },
+        { name: "sterlingi97" },
+        { name: "andreanem84" },
     ];
 
     private posts = [
         {
             user: "Lacy",
-            img: "/cup.jpg",
+            img: "/post_example_1.png",
             likedBy: "matheus_knaak",
-            text: "É SÓ QUE VOCÊ QUER? 😏",
+            text: "I hate you",
             comments: [
-                {user: "matheus_knaak", text: "@lucaspetry_ 💪"},
-                {user: "matheus_knaak", text: "sim 👑"},
+                { user: "matheus_knaak", text: "@lucaspetry_ 💪" },
+                { user: "matheus_knaak", text: "sim 👑" },
             ],
         },
         {
             user: "Lowell",
-            img: "/planet.jpg",
+            img: "/post_example_2.png",
             likedBy: "matheus_knaak",
-            text: "É SÓ QUE VOCÊ QUER? 😏",
+            text: "lol😏",
             comments: [
-                {user: "matheus_knaak", text: "@lucaspetry_ 💪"},
-                {user: "matheus_knaak", text: "sim 👑"},
+                { user: "matheus_knaak", text: "@lucaspetry_ 💪" },
+                { user: "matheus_knaak", text: "sim 👑" },
             ],
         },
     ];
@@ -79,4 +80,5 @@ export class DataSourceDummy extends DataSource {
         })
     }
 }
+
 export const dataSource = new DataSourceDummy();

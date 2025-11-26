@@ -39,3 +39,18 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/app/generated/prisma
+
+# IDE
+.idea
+
+# User Uploads
+/public/posts/*
+!/public/posts/.gitkeep
+
+# Database
+*.db
+
+# Allow env example
+!.env.example

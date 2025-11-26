@@ -46,7 +46,7 @@ describe('DataSourceDummy', () => {
 
             // Assertions for the top-level User properties
             expect(userData.id).toBe(testUserId);
-            expect(userData.username).toBe('03k03h03j');
+            expect(userData.name).toBe('03k03h03j');
             expect(userData.email).toBe('khjalk8625@gmail.com');
             expect(userData.createdAt).toEqual(new Date('2023-01-01T00:00:00Z'));
 
@@ -75,7 +75,7 @@ describe('DataSourceDummy', () => {
                 user: 'Lacy',
                 img: '/cup.jpg',
                 likedBy: 'matheus_knaak',
-                text: 'É SÓ QUE VOCÊ QUER? 😏',
+                text: 'I hate you',
                 comments: [
                     { user: 'matheus_knaak', text: '@lucaspetry_ 💪' },
                     { user: 'matheus_knaak', text: 'sim 👑' },
@@ -89,7 +89,7 @@ describe('DataSourceDummy', () => {
 
             expect(userData.id).toBe(anotherUserId);
             // The rest of the data is static, so we can just do a sanity check
-            expect(userData.username).toBe('03k03h03j');
+            expect(userData.name).toBe('03k03h03j');
         });
     });
 });

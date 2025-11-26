@@ -1,17 +1,11 @@
-export class Post{
-    post_id: string;
+export interface Post {
+    id: string;
     user: string;
+    userImage: string;
     img: string;
-    likedBy: string;
+    images?: string[]; // Optional for carousel
+    likes: Array<{ user: { username: string } }>;
+    likedBy?: string; // Optional, added for UI convenience
     text: string;
-    comments: Array<{ user: string; text: string }>;
-
-    constructor(post_id: string, user: string, img: string, likedBy: string, text: string, comments: Array<{ user: string; text: string }>) {
-        this.post_id = post_id;
-        this.user = user;
-        this.img = img;
-        this.likedBy = likedBy;
-        this.text = text;
-        this.comments = comments;
-    }
+    comments: Array<{ user: string; text: string; createdAt: string }>;
 }
