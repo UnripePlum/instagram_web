@@ -30,8 +30,13 @@ export default async function handler(
 
     try {
         // Check if user already exists
-        const existingUser = await prisma.user.findUnique({
-            where: { username }
+        const existingUser = await prisma.user.findFirst({
+            where: {
+                username: {
+                    equals: username,
+                    mode: 'insensitive'
+                }
+            }
         });
 
         if (existingUser) {

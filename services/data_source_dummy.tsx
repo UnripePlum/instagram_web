@@ -65,14 +65,17 @@ export class DataSourceDummy extends DataSource {
                             img: "/suggestion_dummy.jpg"
                         })),
                         this.posts.map((post, index) => ({
-                            post_id: `post_${index}`,
+                            id: `post_${index}`,
                             user: post.user,
+                            userImage: '/profiles/default.png',
                             img: post.img,
+                            likes: [],
                             likedBy: post.likedBy,
                             text: post.text,
                             comments: post.comments.map((comment, commentIndex) => ({
                                 user: comment.user,
-                                text: comment.text
+                                text: comment.text,
+                                createdAt: new Date().toISOString()
                             }))
                         }))
                     ));

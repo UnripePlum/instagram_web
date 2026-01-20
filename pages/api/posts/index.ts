@@ -11,33 +11,106 @@ export default async function handler(
         const page = parseInt(req.query.page as string) || 1;
         const limit = parseInt(req.query.limit as string) || 5;
         const skip = (page - 1) * limit;
+        const userId = req.query.userId as string; // Current user's ID
 
         try {
-            const posts = await prisma.post.findMany({
-                skip,
-                take: limit,
-                include: {
-                    user: true,
-                    comments: {
-                        include: {
-                            user: true,
+            let posts;
+
+            if (userId) {
+                // Get list of users that the current user is following
+                const following = await prisma.follow.findMany({
+                    where: { followerId: userId },
+                    select: { followingId: true }
+                });
+                const followingIds = following.map(f => f.followingId);
+
+                // Fetch posts from followed users
+                const followedPosts = await prisma.post.findMany({
+                    where: {
+                        userId: { in: followingIds }
+                    },
+                    include: {
+                        user: true,
+                        comments: {
+                            include: {
+                                user: true,
+                            },
+                            orderBy: {
+                                createdAt: 'asc',
+                            },
                         },
-                        orderBy: {
-                            createdAt: 'asc',
+                        likes: {
+                            include: {
+                                user: true,
+                            },
                         },
                     },
-                    likes: {
-                        include: {
-                            user: true,
+                    orderBy: {
+                        createdAt: 'desc',
+                    },
+                });
+
+                // Fetch posts from unfollowed users
+                const unfollowedPosts = await prisma.post.findMany({
+                    where: {
+                        userId: { notIn: [...followingIds, userId] } // Exclude followed users and self
+                    },
+                    include: {
+                        user: true,
+                        comments: {
+                            include: {
+                                user: true,
+                            },
+                            orderBy: {
+                                createdAt: 'asc',
+                            },
+                        },
+                        likes: {
+                            include: {
+                                user: true,
+                            },
                         },
                     },
-                },
-                orderBy: {
-                    createdAt: 'desc',
-                },
-            });
+                    orderBy: {
+                        createdAt: 'desc',
+                    },
+                });
+
+                // Combine: followed posts first, then unfollowed posts
+                const allPosts = [...followedPosts, ...unfollowedPosts];
+
+                // Apply pagination
+                posts = allPosts.slice(skip, skip + limit);
+            } else {
+                // If no userId provided, just return all posts (fallback)
+                posts = await prisma.post.findMany({
+                    skip,
+                    take: limit,
+                    include: {
+                        user: true,
+                        comments: {
+                            include: {
+                                user: true,
+                            },
+                            orderBy: {
+                                createdAt: 'asc',
+                            },
+                        },
+                        likes: {
+                            include: {
+                                user: true,
+                            },
+                        },
+                    },
+                    orderBy: {
+                        createdAt: 'desc',
+                    },
+                });
+            }
+
             res.status(200).json(posts);
         } catch (error) {
+            console.error('Error fetching posts:', error);
             res.status(500).json({ error: 'Failed to fetch posts' });
         }
     } else if (req.method === 'POST') {

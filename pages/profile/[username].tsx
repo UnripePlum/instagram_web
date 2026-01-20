@@ -183,7 +183,7 @@ export default function Profile() {
                 ));
             } else {
                 // If we followed/unfollowed the main profile user from the list, update the main profile button too
-                if (targetUserId === user.id) {
+                if (user && targetUserId === user.id) {
                     setUser(prev => prev ? ({
                         ...prev,
                         isFollowed: !prev.isFollowed,

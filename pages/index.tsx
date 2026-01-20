@@ -168,14 +168,12 @@ export default function Home() {
                 const userId = currentUserData.id;
                 const username = currentUserData.username;
 
-                const [storiesRes, postsRes, suggestionsRes] = await Promise.all([
+                const [storiesRes, suggestionsRes] = await Promise.all([
                     fetch(`/api/stories?userId=${userId}`),
-                    fetch('/api/posts'),
                     fetch(`/api/users/suggestions?userId=${userId}`)
                 ]);
 
                 const storiesData = await storiesRes.json();
-                const postsData = await postsRes.json();
                 const suggestionsData = await suggestionsRes.json();
 
                 setStories(storiesData);
@@ -200,6 +198,9 @@ export default function Home() {
                     console.error("Suggestions data is not an array:", suggestionsData);
                     setSuggestions([]);
                 }
+
+                // Fetch posts after currentUser is set, passing userId directly
+                fetchPosts(1, userId);
             } catch (error) {
                 console.error("Failed to fetch data:", error);
             }
@@ -315,11 +316,12 @@ export default function Home() {
         }
     };
 
-    const fetchPosts = async (pageNum: number) => {
+    const fetchPosts = async (pageNum: number, userId?: string) => {
         if (isLoading) return;
         setIsLoading(true);
         try {
-            const res = await fetch(`/api/posts?page=${pageNum}&limit=5`);
+            const userIdToUse = userId || currentUser?.id || '';
+            const res = await fetch(`/api/posts?page=${pageNum}&limit=5&userId=${userIdToUse}`);
             const data = await res.json();
 
             if (data.length === 0) {
@@ -341,11 +343,17 @@ export default function Home() {
                     })) || []
                 }));
 
-                setPosts(prev => {
-                    // Filter out duplicates just in case
-                    const newPosts = formattedPosts.filter((p: any) => !prev.some(existing => existing.id === p.id));
-                    return [...prev, ...newPosts];
-                });
+                if (pageNum === 1) {
+                    // Replace posts on page 1 (initial load or refresh)
+                    setPosts(formattedPosts);
+                } else {
+                    // Append posts on subsequent pages
+                    setPosts(prev => {
+                        // Filter out duplicates just in case
+                        const newPosts = formattedPosts.filter((p: any) => !prev.some(existing => existing.id === p.id));
+                        return [...prev, ...newPosts];
+                    });
+                }
             }
         } catch (error) {
             console.error("Failed to fetch posts:", error);
@@ -354,9 +362,7 @@ export default function Home() {
         }
     };
 
-    useEffect(() => {
-        fetchPosts(1);
-    }, []);
+
 
     useEffect(() => {
         const observer = new IntersectionObserver(
@@ -464,18 +470,22 @@ export default function Home() {
                             )}
                         </div>
                         <div className={styles.navIcons}>
-                            <span><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960"
+                            <span onClick={() => window.location.href = '/'} style={{ cursor: 'pointer' }}><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960"
                                 width="24px" fill="#262626"><path
                                     d="M240-200h120v-240h240v240h120v-360L480-740 240-560v360Zm-80 80v-480l320-240 320 240v480H520v-240h-80v240H160Zm320-350Z" /></svg></span>
-                            <span><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960"
-                                width="24px" fill="#262626"><path
-                                    d="M120-160v-640l760 320-760 320Zm80-120 474-200-474-200v140l240 60-240 60v140Zm0 0v-400 400Z" /></svg></span>
+                            <Link href="/direct/inbox" style={{ textDecoration: 'none', color: 'inherit' }}>
+                                <span style={{ cursor: 'pointer' }}><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960"
+                                    width="24px" fill="#262626"><path
+                                        d="M120-160v-640l760 320-760 320Zm80-120 474-200-474-200v140l240 60-240 60v140Zm0 0v-400 400Z" /></svg></span>
+                            </Link>
                             <span onClick={() => setShowCreatePostModal(true)} style={{ cursor: 'pointer' }}><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#262626">
                                 <path d="M440-440H200v-80h240v-240h80v240h240v80H520v240h-80v-240Z" />
                             </svg></span>
-                            <span><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960"
-                                width="24px" fill="#262626"><path
-                                    d="m300-300 280-80 80-280-280 80-80 280Zm180-120q-25 0-42.5-17.5T420-480q0-25 17.5-42.5T480-540q25 0 42.5 17.5T540-480q0 25-17.5 42.5T480-420Zm0 340q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q133 0 226.5-93.5T800-480q0-133-93.5-226.5T480-800q-133 0-226.5 93.5T160-480q0 133 93.5 226.5T480-160Zm0-320Z" /></svg></span>
+                            <Link href="/direct/inbox" style={{ textDecoration: 'none', color: 'inherit' }}>
+                                <span style={{ cursor: 'pointer' }}><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960"
+                                    width="24px" fill="#262626"><path
+                                        d="m300-300 280-80 80-280-280 80-80 280Zm180-120q-25 0-42.5-17.5T420-480q0-25 17.5-42.5T480-540q25 0 42.5 17.5T540-480q0 25-17.5 42.5T480-420Zm0 340q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q133 0 226.5-93.5T800-480q0-133-93.5-226.5T480-800q-133 0-226.5 93.5T160-480q0 133 93.5 226.5T480-160Zm0-320Z" /></svg></span>
+                            </Link>
                             <div style={{ position: 'relative' }}>
                                 <span onClick={toggleNotifications} style={{ cursor: 'pointer' }}>
                                     <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960"

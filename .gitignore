@@ -54,3 +54,6 @@ next-env.d.ts
 
 # Allow env example
 !.env.example
+
+# Test credentials
+TEST_CREDENTIALS.md
