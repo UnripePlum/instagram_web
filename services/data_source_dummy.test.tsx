@@ -16,7 +16,7 @@ jest.mock('@/models/User', () => {
         User: class MockUser {
             constructor(
                 public id: string,
-                public username: string,
+                public name: string,
                 public email: string,
                 public createdAt: Date,
                 public stories: any[],
@@ -55,7 +55,7 @@ describe('DataSourceDummy', () => {
             expect(userData.stories[0]).toEqual({
                 name: 'aurelio',
                 id: 'story_0',
-                img: '/story_dummy.jpg',
+                img: '/story_example_1.png',
                 storyId: 'story_0',
                 isViewed: false
             });
@@ -71,14 +71,16 @@ describe('DataSourceDummy', () => {
             // Assertions for posts array
             expect(userData.posts).toHaveLength(2);
             expect(userData.posts[0]).toEqual({
-                post_id: 'post_0',
+                id: 'post_0',
                 user: 'Lacy',
-                img: '/cup.jpg',
+                userImage: '/profiles/default.png',
+                img: '/post_example_1.png',
+                likes: [],
                 likedBy: 'matheus_knaak',
                 text: 'I hate you',
                 comments: [
-                    { user: 'matheus_knaak', text: '@lucaspetry_ 💪' },
-                    { user: 'matheus_knaak', text: 'sim 👑' },
+                    { user: 'matheus_knaak', text: '@lucaspetry_ 💪', createdAt: expect.any(String) },
+                    { user: 'matheus_knaak', text: 'sim 👑', createdAt: expect.any(String) },
                 ],
             });
         });
